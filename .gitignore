@@ -1,0 +1,10 @@
+*.o
+*.ko
+*.ko.xz
+*.mod*
+*.order
+*.symvers
+*.tmp_versions/
+*.key
+*.pem
+*.priv
