@@ -2,6 +2,10 @@
 
 DKMS patch enabling the speaker mute LED (`F6` / `KEY_MUTE`, evdev code `113`) on the **HP 256R 15.6 inch G9 Notebook PC** under Linux.
 
+![HP 256R G9 F6 mute LED demonstration](assets/mute_led_animation.gif)
+
+*Illustrative demonstration of the `F6` mute LED state synchronized with the desktop audio OSD.*
+
 ## Tested Environment & Versions
 
 - **Distribution:** Debian 13 (Trixie)
