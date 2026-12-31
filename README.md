@@ -97,3 +97,7 @@ Run inside your active desktop session (without `sudo`):
 ./tests/test_mute_led.sh
 ```
 Exit codes: `0` (all scenarios passed), `1` (failure/regression), `77` (skipped — unsupported hardware or missing user PipeWire session).
+
+## Upstream Status
+- **Patch submission (`linux-sound`):** https://lore.kernel.org/linux-sound/20261230135620.81040-1-victor.gustavo.c@proton.me/T/#u
+- **Status:** Submitted (pending maintainer review). Once merged into mainline/stable kernels, this DKMS workaround will no longer be required on updated kernels.
