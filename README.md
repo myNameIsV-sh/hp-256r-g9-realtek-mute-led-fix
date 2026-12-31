@@ -89,3 +89,11 @@ ls -la /sys/class/leds/
 ```
 
 Expected: module loaded from `/lib/modules/.../updates/dkms/snd_hda_codec_realtek.ko.xz` and `hda::mute` present in `/sys/class/leds/` (without `hda::micmute`).
+
+
+### Automated Acceptance Test
+Run inside your active desktop session (without `sudo`):
+```bash
+./tests/test_mute_led.sh
+```
+Exit codes: `0` (all scenarios passed), `1` (failure/regression), `77` (skipped — unsupported hardware or missing user PipeWire session).
