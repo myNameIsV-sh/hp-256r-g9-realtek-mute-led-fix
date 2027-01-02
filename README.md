@@ -94,13 +94,23 @@ ls -la /sys/class/leds/
 
 Expected: module loaded from `/lib/modules/.../updates/dkms/snd_hda_codec_realtek.ko.xz` and `hda::mute` present in `/sys/class/leds/` (without `hda::micmute`).
 
-
 ### Automated Acceptance Test
 Run inside your active desktop session (without `sudo`):
 ```bash
 ./tests/test_mute_led.sh
 ```
 Exit codes: `0` (all scenarios passed), `1` (failure/regression), `77` (skipped — unsupported hardware or missing user PipeWire session).
+
+## Troubleshooting: LED stops working after a BIOS/UEFI firmware update
+Confirmed on firmware update **`F.19 Rev.A` -> `F.20 Rev.A`** (running kernel `6.12.124+deb13-amd64`):
+- The firmware update did **not** change the codec Subsystem ID (`0x103c8d67`) or `Node 0x1a` behavior — the patch itself remains valid and DKMS rebuilds across kernel updates automatically.
+- However, the UEFI update cleared the enrolled MOK key from NVRAM. With Secure Boot enabled, the kernel rejected the DKMS-signed `snd-hda-codec-realtek.ko.xz` and fell back to `Realtek Generic` (causing `hda::mute` to disappear).
+- To restore it without rebuilding DKMS, re-enroll the existing MOK key and reboot:
+```bash
+  sudo mokutil --import /var/lib/dkms/mok.pub
+  sudo reboot
+```
+Complete **Enroll MOK -> Continue -> Yes** in MokManager.
 
 ## Upstream Status
 - **Patch submission (`linux-sound`):** https://lore.kernel.org/linux-sound/20261230135620.81040-1-victor.gustavo.c@proton.me/T/#u
